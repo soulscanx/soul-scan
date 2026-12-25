@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul Scan — Tradução e Leitura de Mangá</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            soul: {
+              bg: '#060b14',
+              surface: '#0d1526',
+              surfaceHover: '#131f38',
+              border: '#1a2742',
+              accent: '#00a8ff',
+              accentSky: '#0ea5e9',
+              cyan: '#38bdf8',
+              ice: '#7dd3fc',
+              muted: '#94a3b8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #060b14;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060b14; }
+    ::-webkit-scrollbar-thumb { background: #1a2742; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+
+    .soul-glow { box-shadow: 0 0 32px -6px rgba(0, 168, 255, 0.55); }
+    .soul-glow-sm { box-shadow: 0 0 18px -4px rgba(14, 165, 233, 0.45); }
+    .soul-line-glow { box-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
+
+    .hero-backdrop-fade {
+      background:
+        radial-gradient(circle at 72% 28%, rgba(0, 168, 255, 0.22) 0%, transparent 52%),
+        radial-gradient(circle at 18% 55%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+        linear-gradient(90deg, #060b14 0%, rgba(6, 11, 20, 0.93) 44%, rgba(6, 11, 20, 0.65) 100%),
+        linear-gradient(0deg, #060b14 0%, rgba(6, 11, 20, 0.22) 40%, rgba(6, 11, 20, 0.82) 100%);
+    }
+
+    .btn-soul-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #00a8ff 55%, #38bdf8 100%);
+      color: #ffffff;
+    }
+    .btn-soul-primary:hover {
+      background: linear-gradient(135deg, #0369a1 0%, #0ea5e9 55%, #7dd3fc 100%);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+
+    .reader-zone:active { background-color: rgba(0, 168, 255, 0.14); }
+    .drop-active {
+      border-color: #38bdf8 !important;
+      background-color: rgba(0, 168, 255, 0.1) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-soul-bg text-slate-100 antialiased selection:bg-soul-accent selection:text-white">
+
+  <!-- ==================== NAVBAR MINIMALISTA ==================== -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-40 h-16 bg-soul-bg/90 backdrop-blur-lg border-b border-soul-border/80">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <a href="#inicio" id="brand-link" class="flex items-center gap-2.5 group select-none shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-soul-surface border border-soul-accent/40 flex items-center justify-center soul-glow-sm group-hover:border-soul-cyan transition-all">
+          <svg viewBox="0 0 40 48" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="navFlameOuter" x1="20" y1="2" x2="20" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="55%" stop-color="#0077ff"/>
+                <stop offset="100%" stop-color="#023e8a"/>
+              </linearGradient>
+              <linearGradient id="navFlameInner" x1="20" y1="16" x2="20" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7dd3fc"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 2C22 2 14 11 16 19C13 17 11.5 13.5 12 11C7.5 16 5 22.5 5 28.5C5 38.2 11.7 46 20 46C28.3 46 35 38.2 35 28.5C35 20.5 29.5 15.5 28 11C28 15 26 17.5 24 18.5C26 12.5 22 2 22 2Z" fill="url(#navFlameOuter)"/>
+            <path d="M20.5 20C20.5 20 14.5 26 14.5 32.5C14.5 36.8 17 40.5 20 40.5C23 40.5 25.5 36.8 25.5 32.5C25.5 28.5 23 25.5 20.5 20Z" fill="url(#navFlameInner)"/>
+            <path d="M20 29.5C18.5 31.8 18 33.8 18 35.5C18 37.2 18.9 38.5 20 38.5C21.1 38.5 22 37.2 22 35.5C22 33.8 21.5 31.8 20 29.5Z" fill="#e0f2fe"/>
+          </svg>
+        </div>
+        <span class="font-display text-base sm:text-lg font-black tracking-wider text-white">
+          SOUL <span class="text-soul-cyan">SCAN</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#inicio" class="px-4 py-2 rounded-xl text-white bg-soul-surface border border-soul-border/70 transition-colors">Início</a>
+        <a href="#capitulos" class="px-4 py-2 rounded-xl text-slate-400 hover:text-soul-ice hover:bg-soul-surface/60 transition-colors">Capítulos</a>
+        <a href="#sobre" class="px-4 py-2 rounded-xl text-slate-400 hover:text-soul-ice hover:bg-soul-surface/60 transition-colors">Sobre a Scan</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#discord" id="nav-discord-btn" title="Discord da Soul Scan" class="hidden sm:inline-flex h-10 px-3.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border hover:border-soul-accent/60 text-soul-ice text-xs font-semibold items-center gap-2 transition-all">
+          <i class="fa-brands fa-discord text-sm text-soul-accent"></i>
+          <span>Discord</span>
+        </a>
+        <button id="btn-search-trigger" title="Buscar capítulo" class="h-10 px-3 sm:px-3.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-slate-300 hover:text-white text-xs sm:text-sm font-medium flex items-center gap-2 transition-all cursor-pointer">
+          <i class="fa-solid fa-magnifying-glass text-xs text-soul-cyan"></i>
+          <span class="hidden sm:inline">Buscar</span>
+        </button>
+        <button id="btn-open-prefs" title="Preferências do leitor" class="w-10 h-10 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-slate-300 hover:text-white flex items-center justify-center transition-all cursor-pointer">
+          <i class="fa-solid fa-sliders text-sm"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MODAL: PREFERÊNCIAS DO LEITOR ==================== -->
+  <div id="prefs-modal" class="fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-md bg-soul-surface border border-soul-border rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-soul-border flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-sliders text-soul-cyan"></i> Preferências do Leitor
+        </h3>
+        <button id="btn-close-prefs" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Modo de leitura padrão</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button data-pref-mode="vertical" class="pref-mode-btn p-4 rounded-xl border text-left transition-all cursor-pointer">
+              <i class="fa-solid fa-arrows-up-down text-lg mb-2 block"></i>
+              <div class="font-semibold text-sm">Vertical</div>
+              <div class="text-xs text-slate-400 mt-0.5">Rolagem contínua</div>
+            </button>
+            <button data-pref-mode="paged" class="pref-mode-btn p-4 rounded-xl border text-left transition-all cursor-pointer">
+              <i class="fa-solid fa-book-open text-lg mb-2 block"></i>
+              <div class="font-semibold text-sm">Página</div>
+              <div class="text-xs text-slate-400 mt-0.5">Uma por vez</div>
+            </button>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Direção (modo Página)</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button data-pref-dir="rtl" class="pref-dir-btn p-3 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <span>Dir</span> <i class="fa-solid fa-arrow-left text-xs"></i> <span>Esq (Mangá)</span>
+            </button>
+            <button data-pref-dir="ltr" class="pref-dir-btn p-3 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-all cursor-pointer">
+              <span>Esq</span> <i class="fa-solid fa-arrow-right text-xs"></i> <span>Dir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-soul-bg/60 border-t border-soul-border flex justify-end">
+        <button id="btn-save-prefs" class="px-5 py-2.5 rounded-xl btn-soul-primary font-semibold text-sm soul-glow-sm transition-all cursor-pointer">
+          Concluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOGIN ADMIN ==================== -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[95] bg-black/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-soul-surface border border-soul-border rounded-2xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-5 border-b border-soul-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-soul-accent/15 border border-soul-accent/40 flex items-center justify-center text-soul-cyan">
+            <i class="fa-solid fa-shield-halved text-sm"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Acesso Restrito</h3>
+        </div>
+        <button id="btn-close-login" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="admin-login-form" class="p-6 space-y-4">
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Área exclusiva da equipe <strong class="text-slate-200">Soul Scan</strong>. Digite a senha para abrir o painel de gerenciamento.
+        </p>
+        <div>
+          <label for="admin-password-input" class="block text-xs font-semibold text-slate-300 mb-1.5">Senha do Administrador</label>
+          <input
+            id="admin-password-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••••"
+            class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none transition-colors"
+            required
+          />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs text-rose-400 font-medium"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl btn-soul-primary font-bold text-sm soul-glow-sm transition-all cursor-pointer">
+          Entrar no Painel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PAINEL ADMIN ==================== -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-[95] bg-black/85 backdrop-blur-md hidden items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl h-[92vh] bg-soul-surface border border-soul-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-up">
+      <!-- Top Bar -->
+      <div class="shrink-0 px-5 py-4 border-b border-soul-border bg-soul-bg/70 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-soul-accent/15 border border-soul-accent/40 flex items-center justify-center text-soul-cyan shrink-0">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+          </div>
+          <div class="min-w-0">
+            <h2 class="text-sm sm:text-base font-extrabold text-white truncate">Painel Admin — Soul Scan</h2>
+            <p class="text-[11px] text-slate-400 truncate">Gerencie a obra, suba capítulos e exporte o index.html pronto</p>
+          </div>
+        </div>
+        <button id="btn-close-admin" class="px-3 py-2 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark"></i> Fechar
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="shrink-0 px-4 sm:px-6 pt-3 border-b border-soul-border flex items-center gap-2 overflow-x-auto bg-soul-bg/40">
+        <button data-admin-tab="obra" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-book-bookmark mr-1.5"></i> Dados da Obra
+        </button>
+        <button data-admin-tab="novo" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Novo Capítulo
+        </button>
+        <button data-admin-tab="gerenciar" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-list-check mr-1.5"></i> Gerenciar Capítulos
+        </button>
+        <button data-admin-tab="exportar" class="admin-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-file-export mr-1.5"></i> Salvar / GitHub
+        </button>
+      </div>
+
+      <!-- Panel Body -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+
+        <!-- TAB 1: DADOS DA OBRA -->
+        <div id="admin-tab-obra" class="admin-pane space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Cover Uploader -->
+            <div class="space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Capa do Mangá</label>
+              <div id="admin-cover-drop" class="relative aspect-[2/3] max-w-[240px] rounded-2xl overflow-hidden bg-soul-bg border-2 border-dashed border-soul-border hover:border-soul-cyan transition-colors cursor-pointer group">
+                <img id="admin-cover-preview" src="" alt="Preview da Capa" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4 text-center">
+                  <i class="fa-solid fa-image text-2xl text-soul-cyan mb-2"></i>
+                  <span class="text-xs font-semibold text-white">Arraste a imagem ou clique para trocar</span>
+                </div>
+                <input id="admin-cover-file" type="file" accept="image/*" class="hidden" />
+              </div>
+              <input id="admin-cover-url" type="text" placeholder="Ou cole um link direto da capa (https://...)" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+            </div>
+
+            <!-- Text Fields -->
+            <div class="lg:col-span-2 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nome do Mangá</label>
+                  <input id="admin-title" type="text" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Status</label>
+                  <select id="admin-status" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <option value="EM ANDAMENTO">EM ANDAMENTO</option>
+                    <option value="CONCLUÍDO">CONCLUÍDO</option>
+                    <option value="HIATO">HIATO</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tags / Badges (separadas por vírgula)</label>
+                <input id="admin-tags" type="text" placeholder="MANGÁ, TRADUÇÃO PT-BR" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Sinopse</label>
+                <textarea id="admin-synopsis" rows="4" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none resize-y"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Link do Discord (deixe em branco para usar aviso)</label>
+                <input id="admin-discord" type="text" placeholder="https://discord.gg/seu-convite" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nota da Soul Scan (separe parágrafos com linha em branco)</label>
+                <textarea id="admin-notice" rows="5" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none resize-y"></textarea>
+              </div>
+
+              <div class="pt-2 flex justify-end">
+                <button id="btn-admin-save-obra" class="px-6 py-2.5 rounded-xl btn-soul-primary text-sm font-bold soul-glow-sm cursor-pointer">
+                  <i class="fa-solid fa-check mr-1.5"></i> Aplicar Alterações no Site
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: NOVO CAPÍTULO (DRAG & DROP INTELIGENTE) -->
+        <div id="admin-tab-novo" class="admin-pane hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Número do Capítulo</label>
+              <input id="new-ch-number" type="number" min="0" step="0.5" value="3" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Título do Capítulo</label>
+              <input id="new-ch-title" type="text" placeholder="Ex.: O Primeiro Sinal" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Arco / Volume</label>
+              <input id="new-ch-arc" type="text" value="Arco 1" placeholder="Ex.: Arco 1" class="w-full bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <!-- Dropzone -->
+          <div id="ch-dropzone" class="border-2 border-dashed border-soul-border hover:border-soul-cyan rounded-2xl p-8 text-center bg-soul-bg/70 transition-all cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up text-4xl text-soul-cyan mb-3 block"></i>
+            <p class="text-sm font-bold text-white mb-1">Arraste todas as páginas do capítulo aqui</p>
+            <p class="text-xs text-slate-400">
+              Ou clique para selecionar. As imagens serão ordenadas automaticamente pelos números no nome (<strong class="text-soul-ice">0, 1, 2, 01, 02, 001...</strong>).
+            </p>
+            <input id="ch-file-input" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+
+          <!-- Preview Header -->
+          <div id="ch-preview-wrap" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="text-xs font-bold text-slate-300">
+                Pré-visualização em ordem: <span id="ch-preview-count" class="text-soul-cyan">0</span> página(s)
+              </p>
+              <button id="btn-clear-staged" class="text-xs text-rose-400 hover:text-rose-300 font-semibold cursor-pointer">
+                <i class="fa-solid fa-trash-can mr-1"></i> Limpar seleção
+              </button>
+            </div>
+            <div id="ch-preview-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button id="btn-publish-chapter" class="px-6 py-3 rounded-xl btn-soul-primary text-sm font-bold soul-glow-sm cursor-pointer disabled:opacity-40" disabled>
+              <i class="fa-solid fa-paper-plane mr-1.5"></i> Publicar Capítulo
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: GERENCIAR CAPÍTULOS -->
+        <div id="admin-tab-gerenciar" class="admin-pane hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs sm:text-sm text-slate-400">
+              Exclua ou reordene os capítulos já cadastrados no site.
+            </p>
+            <span id="admin-ch-total" class="text-xs font-bold text-soul-cyan"></span>
+          </div>
+          <div id="admin-ch-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- TAB 4: SALVAR / EXPORTAR PARA GITHUB -->
+        <div id="admin-tab-exportar" class="admin-pane hidden space-y-6">
+          <!-- Publicação Automática via API do GitHub -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-soul-bg border border-soul-accent/40 space-y-4 shadow-lg">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                  <i class="fa-brands fa-github text-soul-cyan text-lg"></i> Publicação Automática no GitHub
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">
+                  Salve suas alterações e novos capítulos direto no repositório sem precisar baixar nem subir arquivos manualmente.
+                </p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-soul-accent/15 border border-soul-accent/40 text-soul-cyan text-[10px] font-bold uppercase tracking-wider shrink-0">
+                API Direta
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-1">
+                <label for="gh-repo" class="block text-xs font-semibold text-slate-300 mb-1.5">Repositório (owner/repo)</label>
+                <input id="gh-repo" type="text" placeholder="soulscanx/soul-scan" value="soulscanx/soul-scan" class="w-full bg-soul-surface border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <div>
+                <label for="gh-branch" class="block text-xs font-semibold text-slate-300 mb-1.5">Branch</label>
+                <input id="gh-branch" type="text" placeholder="main" value="main" class="w-full bg-soul-surface border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+              <div>
+                <label for="gh-path" class="block text-xs font-semibold text-slate-300 mb-1.5">Caminho do arquivo</label>
+                <input id="gh-path" type="text" placeholder="index.html" value="index.html" class="w-full bg-soul-surface border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="gh-token" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                GitHub Personal Access Token (<code class="text-soul-ice">ghp_...</code>)
+              </label>
+              <div class="relative">
+                <input id="gh-token" type="password" autocomplete="off" placeholder="Cole seu token do GitHub aqui..." class="w-full bg-soul-surface border border-soul-border focus:border-soul-accent rounded-xl pl-3.5 pr-11 py-2.5 text-sm text-white placeholder-slate-500 outline-none font-mono" />
+                <button type="button" id="btn-toggle-gh-token" title="Mostrar/ocultar token" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-soul-cyan flex items-center justify-center cursor-pointer">
+                  <i id="gh-token-eye" class="fa-solid fa-eye text-xs"></i>
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5">
+                <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>
+                O token fica salvo <strong>apenas neste navegador</strong> (<code class="text-slate-400">localStorage</code>) e <strong>nunca</strong> é gravado dentro do <code class="text-slate-400">index.html</code> publicado.
+              </p>
+            </div>
+
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
+              <button id="btn-publish-github" class="px-6 py-3 rounded-xl btn-soul-primary text-sm font-bold soul-glow cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50">
+                <i id="gh-publish-icon" class="fa-solid fa-rocket"></i>
+                <span id="gh-publish-label">Publicar direto no GitHub</span>
+              </button>
+              <button id="btn-clear-gh-token" class="px-4 py-2.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-xs font-semibold text-slate-300 hover:text-rose-400 cursor-pointer">
+                Limpar token deste PC
+              </button>
+            </div>
+
+            <div id="gh-status-box" class="hidden p-3.5 rounded-xl text-xs font-medium leading-relaxed border"></div>
+          </div>
+
+          <!-- Plano B: Download manual -->
+          <div class="p-5 rounded-2xl bg-soul-bg border border-soul-border space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-down text-soul-cyan"></i> Plano B: Baixar arquivo manualmente
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Prefere subir o arquivo manualmente? Baixe o <code class="text-soul-ice">index.html</code> atualizado abaixo e substitua no seu repositório.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="btn-export-html" class="px-5 py-2.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-accent/50 text-soul-ice text-xs sm:text-sm font-semibold cursor-pointer flex items-center gap-2">
+                <i class="fa-solid fa-download"></i> Baixar index.html atualizado
+              </button>
+              <button id="btn-reset-demo" class="px-4 py-2.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-xs font-semibold text-rose-400 hover:text-rose-300 cursor-pointer">
+                Restaurar dados padrão
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-soul-bg border border-soul-border space-y-3">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-key text-soul-cyan"></i> Alterar senha do Painel Admin
+            </h3>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="admin-new-pass" type="password" placeholder="Nova senha (mín. 4 caracteres)" class="flex-1 bg-soul-surface border border-soul-border focus:border-soul-accent rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+              <button id="btn-change-pass" class="px-5 py-2.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-accent/50 text-soul-ice text-sm font-semibold cursor-pointer">
+                Atualizar Senha
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200/90 text-xs leading-relaxed">
+            <i class="fa-solid fa-circle-info mr-1.5 text-amber-400"></i>
+            <strong>Nota de segurança:</strong> O seu <strong>Token do GitHub</strong> nunca é incluído no código exportado ou enviado ao repositório — ele existe apenas na memória local deste navegador. Além disso, nenhum visitante consegue acessar arquivos do seu computador ou dados pessoais através deste site.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== SITE PÚBLICO ==================== -->
+  <main id="home-view" class="pt-16">
+    <!-- 1. HERO -->
+    <section id="inicio" class="relative overflow-hidden border-b border-soul-border/80">
+      <div id="hero-bg-art" class="absolute inset-0 bg-cover bg-center scale-105 opacity-25 blur-sm"></div>
+      <div class="absolute inset-0 hero-backdrop-fade"></div>
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-soul-accent/15 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
+          <div class="w-48 sm:w-56 lg:w-64 shrink-0 aspect-[2/3] rounded-2xl overflow-hidden bg-soul-surface ring-1 ring-soul-cyan/30 shadow-2xl shadow-black/80 soul-glow">
+            <img id="series-cover" src="" alt="Capa do Mangá" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="flex-1 text-center md:text-left md:pt-2 max-w-2xl">
+            <div id="hero-badges" class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2 mb-4"></div>
+
+            <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+              Véu de Cinzas
+            </h1>
+
+            <p id="hero-synopsis" class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400 mb-8">
+              <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-soul-cyan"></i> <strong id="stat-chapters" class="text-white">2</strong> capítulos</span>
+              <span class="flex items-center gap-2"><i class="fa-regular fa-clock text-soul-cyan"></i> Lançamentos conforme disponibilidade</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+              <button id="btn-hero-primary" class="px-7 py-3.5 rounded-xl btn-soul-primary font-bold text-sm sm:text-base flex items-center gap-2.5 soul-glow active:scale-[0.98] transition-all cursor-pointer">
+                <i class="fa-solid fa-play text-xs"></i>
+                <span id="btn-hero-primary-label">Começar a ler</span>
+              </button>
+
+              <button id="btn-hero-latest" class="px-6 py-3.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border hover:border-soul-accent/50 text-slate-200 hover:text-white font-semibold text-sm sm:text-base flex items-center gap-2 active:scale-[0.98] transition-all cursor-pointer">
+                <i class="fa-solid fa-bolt text-xs text-soul-cyan"></i>
+                <span>Último capítulo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ÚLTIMO LANÇAMENTO -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+      <button id="latest-strip-btn" class="w-full text-left bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border hover:border-soul-accent/60 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl transition-all group cursor-pointer">
+        <div class="flex items-center gap-4 min-w-0">
+          <div class="w-12 h-12 rounded-xl bg-soul-accent/15 border border-soul-accent/40 flex items-center justify-center text-soul-cyan shrink-0 soul-glow-sm">
+            <i class="fa-solid fa-fire-flame-curved text-lg"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 mb-0.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-soul-cyan">Último lançamento</span>
+              <span class="text-slate-600">•</span>
+              <span id="latest-strip-date" class="text-xs text-slate-400"></span>
+            </div>
+            <h2 id="latest-strip-title" class="text-sm sm:text-base font-bold text-white truncate"></h2>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-soul-cyan group-hover:translate-x-1 transition-transform shrink-0">
+          <span>Ler agora</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </div>
+      </button>
+    </section>
+
+    <!-- 3. CAPÍTULOS -->
+    <section id="capitulos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="bg-soul-surface border border-soul-border rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-soul-border">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Capítulos Traduzidos</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Mostrando <span id="chapter-count" class="text-soul-ice font-semibold">0</span> capítulos disponíveis
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+              <input id="chapter-search" type="text" placeholder="Buscar nº ou título..." class="w-full sm:w-56 bg-soul-bg border border-soul-border focus:border-soul-accent rounded-xl py-2.5 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none transition-colors" />
+            </div>
+            <button id="btn-sort-chapters" class="px-4 py-2.5 rounded-xl bg-soul-bg hover:bg-soul-surfaceHover border border-soul-border text-sm font-medium text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap">
+              <i id="sort-icon" class="fa-solid fa-arrow-down-wide-short text-soul-cyan"></i>
+              <span id="sort-label">Mais recentes</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="chapters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-6"></div>
+        <div id="chapters-empty" class="hidden py-12 text-center">
+          <i class="fa-regular fa-folder-open text-3xl text-slate-600 mb-3"></i>
+          <p class="text-slate-400 text-sm">Nenhum capítulo encontrado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NOTA DA SOUL SCAN -->
+    <section id="sobre" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="relative bg-soul-surface border border-soul-border rounded-3xl p-7 sm:p-10 text-center overflow-hidden shadow-2xl">
+        <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 bg-soul-accent/15 blur-3xl rounded-full"></div>
+
+        <div class="relative z-10 flex flex-col items-center mb-6">
+          <div class="flex items-center justify-center gap-3 mb-2">
+            <svg viewBox="0 0 40 48" class="w-9 h-10 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="cardFlameOuter" x1="20" y1="2" x2="20" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0ea5e9"/>
+                  <stop offset="55%" stop-color="#0077ff"/>
+                  <stop offset="100%" stop-color="#023e8a"/>
+                </linearGradient>
+                <linearGradient id="cardFlameInner" x1="20" y1="16" x2="20" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7dd3fc"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <path d="M22 2C22 2 14 11 16 19C13 17 11.5 13.5 12 11C7.5 16 5 22.5 5 28.5C5 38.2 11.7 46 20 46C28.3 46 35 38.2 35 28.5C35 20.5 29.5 15.5 28 11C28 15 26 17.5 24 18.5C26 12.5 22 2 22 2Z" fill="url(#cardFlameOuter)"/>
+              <path d="M20.5 20C20.5 20 14.5 26 14.5 32.5C14.5 36.8 17 40.5 20 40.5C23 40.5 25.5 36.8 25.5 32.5C25.5 28.5 23 25.5 20.5 20Z" fill="url(#cardFlameInner)"/>
+              <path d="M20 29.5C18.5 31.8 18 33.8 18 35.5C18 37.2 18.9 38.5 20 38.5C21.1 38.5 22 37.2 22 35.5C22 33.8 21.5 31.8 20 29.5Z" fill="#e0f2fe"/>
+            </svg>
+            <div class="font-display text-2xl sm:text-3xl font-black tracking-wider text-white leading-none text-left">
+              SOUL<br /><span class="text-soul-cyan">SCAN</span>
+            </div>
+          </div>
+
+          <div class="w-48 sm:w-64 h-1 rounded-full bg-gradient-to-r from-transparent via-soul-cyan to-transparent soul-line-glow my-4"></div>
+          <h2 class="text-lg sm:text-xl font-bold text-white">Nota da Soul Scan</h2>
+        </div>
+
+        <div id="scan-notice-body" class="relative z-10 max-w-2xl mx-auto space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed"></div>
+
+        <p class="relative z-10 mt-6 font-display text-base sm:text-lg font-bold text-soul-ice tracking-wide">
+          Ass.: Joaum e M4rkão
+        </p>
+
+        <div class="relative z-10 mt-7 flex flex-wrap items-center justify-center gap-3">
+          <a href="#discord" id="card-discord-btn" class="px-6 py-3 rounded-xl btn-soul-primary text-sm font-bold flex items-center gap-2.5 soul-glow-sm transition-all">
+            <i class="fa-brands fa-discord text-base"></i>
+            <span>Entrar no Discord</span>
+          </a>
+          <button id="btn-about-prefs" class="px-5 py-3 rounded-xl bg-soul-bg hover:bg-soul-surfaceHover border border-soul-border text-sm font-semibold text-slate-200 hover:text-white flex items-center gap-2 transition-colors cursor-pointer">
+            <i class="fa-solid fa-sliders text-soul-cyan"></i> Configurar Leitor
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer com cadeado discreto para o Painel Admin -->
+    <footer class="border-t border-soul-border py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 text-xs text-slate-500">
+        <div class="font-display font-bold tracking-wider text-slate-300">SOUL <span class="text-soul-cyan">SCAN</span> • 2026</div>
+        <button id="btn-admin-trigger" title="Acesso da equipe" class="w-8 h-8 rounded-lg text-slate-700 hover:text-soul-cyan hover:bg-soul-surface flex items-center justify-center transition-colors cursor-pointer" aria-label="Acesso Administrativo">
+          <i class="fa-solid fa-lock text-[11px]"></i>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== LEITOR INTERATIVO ==================== -->
+  <section id="reader-view" class="hidden relative z-[80] min-h-screen w-full bg-[#04070d]">
+    <header class="sticky top-0 z-20 h-16 bg-soul-bg/95 backdrop-blur-md border-b border-soul-border px-3 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="reader-btn-close" class="px-3 py-2 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-slate-200 hover:text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shrink-0 transition-colors cursor-pointer">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span class="hidden sm:inline">Voltar</span>
+        </button>
+        <div class="min-w-0">
+          <h2 id="reader-title" class="text-sm sm:text-base font-bold text-white truncate"></h2>
+          <p id="reader-subtitle" class="text-[11px] text-slate-400 truncate"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex p-1 rounded-xl bg-soul-surface border border-soul-border">
+          <button id="mode-btn-vertical" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
+            <i class="fa-solid fa-arrows-up-down"></i>
+            <span class="hidden md:inline">Vertical</span>
+          </button>
+          <button id="mode-btn-paged" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
+            <i class="fa-solid fa-book-open"></i>
+            <span class="hidden md:inline">Página</span>
+          </button>
+        </div>
+
+        <button id="btn-toggle-dir" class="hidden px-2.5 sm:px-3 py-2 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-xs font-semibold text-slate-200 items-center gap-1.5 transition-colors cursor-pointer">
+          <i id="dir-icon" class="fa-solid fa-arrow-left text-soul-cyan"></i>
+          <span id="dir-label" class="hidden sm:inline">Dir → Esq</span>
+        </button>
+
+        <select id="reader-chapter-select" aria-label="Trocar capítulo" class="hidden sm:block bg-soul-surface border border-soul-border rounded-xl px-3 py-2 text-xs font-medium text-slate-200 outline-none focus:border-soul-accent cursor-pointer"></select>
+      </div>
+    </header>
+
+    <div id="reader-scroll-area" class="w-full min-h-[calc(100vh-4rem)]">
+      <div class="w-full flex flex-col items-center py-4 sm:py-6 px-0 sm:px-4">
+        <div id="reader-vertical-box" class="w-full max-w-[820px] flex flex-col shadow-2xl"></div>
+
+        <div id="reader-paged-box" class="hidden w-full max-w-[820px] flex-col items-center">
+          <div class="relative w-full bg-white sm:rounded-xl overflow-hidden shadow-2xl shadow-black/80 select-none">
+            <div id="reader-page-slot" class="w-full"></div>
+            <button id="zone-left" aria-label="Lado esquerdo" class="reader-zone absolute inset-y-0 left-0 w-1/3 cursor-pointer flex items-center justify-start pl-3 group focus:outline-none">
+              <span class="w-10 h-10 rounded-full bg-black/65 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></span>
+            </button>
+            <button id="zone-right" aria-label="Lado direito" class="reader-zone absolute inset-y-0 right-0 w-1/3 cursor-pointer flex items-center justify-end pr-3 group focus:outline-none">
+              <span class="w-10 h-10 rounded-full bg-black/65 text-white opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></span>
+            </button>
+          </div>
+
+          <div class="w-full mt-5 px-4 sm:px-0 flex items-center justify-between gap-4">
+            <button id="btn-page-prev" class="px-4 sm:px-5 py-2.5 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-sm font-semibold text-white flex items-center gap-2 disabled:opacity-35 cursor-pointer">
+              <i class="fa-solid fa-chevron-left text-xs"></i> Anterior
+            </button>
+            <span class="text-sm font-mono font-semibold text-slate-300">
+              Pág. <span id="page-current" class="text-soul-cyan">1</span> / <span id="page-total">1</span>
+            </span>
+            <button id="btn-page-next" class="px-4 sm:px-5 py-2.5 rounded-xl btn-soul-primary text-sm font-semibold text-white flex items-center gap-2 disabled:opacity-35 cursor-pointer">
+              Próxima <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+          <p class="mt-3 text-xs text-slate-500 text-center px-4">
+            Clique nas laterais da página ou use as setas <kbd class="px-1.5 py-0.5 rounded bg-soul-surface border border-soul-border text-slate-300">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-soul-surface border border-soul-border text-slate-300">→</kbd> do teclado.
+          </p>
+        </div>
+
+        <div class="w-full max-w-[820px] mt-10 pt-6 px-4 sm:px-0 border-t border-soul-border flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button id="btn-ch-prev" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-soul-surface hover:bg-soul-surfaceHover border border-soul-border text-sm font-semibold text-white flex items-center justify-center gap-2 disabled:opacity-35 cursor-pointer">
+            <i class="fa-solid fa-backward-step text-xs"></i> Capítulo anterior
+          </button>
+          <button id="btn-ch-list" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-soul-surface/60 hover:bg-soul-surface border border-soul-border text-sm font-medium text-slate-300 hover:text-white flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-list-ul text-xs"></i> Ver capítulos
+          </button>
+          <button id="btn-ch-next" class="w-full sm:w-auto px-5 py-3 rounded-xl btn-soul-primary text-sm font-semibold text-white flex items-center justify-center gap-2 disabled:opacity-35 cursor-pointer">
+            Próximo capítulo <i class="fa-solid fa-forward-step text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DADOS EMBUTIDOS (ATUALIZADOS AO EXPORTAR) ==================== -->
+  <script id="soulscan-initial-data" type="application/json">null</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 1. UTILITÁRIOS ----------
+      function svgToDataUrl(svg) {
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(str);
+          const hash = await window.crypto.subtle.digest('SHA-256', data);
+          return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        return str;
+      }
+
+      // Hash SHA-256 da senha padrão "soulscan2026"
+      const DEFAULT_PASS_HASH = 'c8685c8f6fd4759b94e6f8c09403bb7e0c6b3b36108b208298e0f597d4298737';
+
+      const DEFAULT_COVER = svgToDataUrl(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1f3a"/>
+              <stop offset="50%" stop-color="#060b14"/>
+              <stop offset="100%" stop-color="#04070d"/>
+            </linearGradient>
+            <radialGradient id="halo" cx="54%" cy="32%" r="55%">
+              <stop offset="0%" stop-color="#00a8ff" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#00a8ff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="600" fill="url(#bg)"/>
+          <rect width="400" height="600" fill="url(#halo)"/>
+          <circle cx="215" cy="195" r="95" fill="#04070d" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.75"/>
+          <circle cx="215" cy="195" r="118" fill="none" stroke="#00a8ff" stroke-width="1" stroke-dasharray="6 8" opacity="0.65"/>
+          <path d="M90 520 L165 280 L235 280 L315 520 Z" fill="#04070d"/>
+          <circle cx="200" cy="238" r="36" fill="#060b14" stroke="#0ea5e9" stroke-width="2"/>
+          <path d="M168 272 Q100 300 45 250 Q95 335 170 315 Z" fill="#00a8ff" opacity="0.65"/>
+          <rect x="24" y="24" width="104" height="26" rx="6" fill="rgba(6,11,20,0.8)" stroke="#0ea5e9" stroke-opacity="0.65"/>
+          <text x="76" y="41" text-anchor="middle" fill="#bae6fd" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="1.4">SOUL SCAN</text>
+          <text x="28" y="505" fill="#ffffff" font-family="Inter, sans-serif" font-size="36" font-weight="900">VÉU DE</text>
+          <text x="28" y="544" fill="#38bdf8" font-family="Inter, sans-serif" font-size="38" font-weight="900">CINZAS</text>
+        </svg>
+      `);
+
+      function sampleMangaPage(chNum, title, pageNum, total) {
+        const lines = [
+          [`"O relógio parou de novo..."`, `"Não. As cinzas é que aceleraram."`],
+          [`"Você consegue ler o selo?"`, `"É um aviso da antiga torre."`],
+          [`"Então é aqui que tudo começa."`, `"CONTINUA NO PRÓXIMO CAPÍTULO..."`],
+        ];
+        const pair = lines[(pageNum - 1) % lines.length];
+        return svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" width="800" height="1120">
+            <rect width="800" height="1120" fill="#ffffff"/>
+            <text x="40" y="34" fill="#52525b" font-family="Inter, sans-serif" font-size="13" font-weight="800">Soul Scan • Cap. ${chNum} • Pág. ${pageNum}</text>
+            <text x="760" y="34" text-anchor="end" fill="#18181b" font-family="Inter, sans-serif" font-size="12" font-weight="700">${title.toUpperCase()} (${pageNum}/${total})</text>
+            <g transform="translate(40, 50)">
+              <rect width="720" height="320" fill="#f4f4f5" stroke="#09090b" stroke-width="4"/>
+              <path d="M0 320 L0 210 L110 210 L110 140 L210 140 L210 230 L340 230 L340 120 L480 120 L480 245 L720 245 L720 320 Z" fill="#18181b"/>
+              <rect x="34" y="32" width="320" height="80" rx="40" fill="#ffffff" stroke="#09090b" stroke-width="3"/>
+              <text x="194" y="78" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-size="16" font-weight="800">${pair[0]}</text>
+            </g>
+            <g transform="translate(40, 392)">
+              <rect width="720" height="320" fill="#e4e4e7" stroke="#09090b" stroke-width="4"/>
+              <circle cx="360" cy="160" r="95" fill="#ffffff" stroke="#09090b" stroke-width="4" stroke-dasharray="10 6"/>
+              <text x="360" y="154" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-size="44" font-weight="900">${String(chNum).padStart(2, '0')}-${String(pageNum).padStart(2, '0')}</text>
+              <text x="360" y="188" text-anchor="middle" fill="#52525b" font-family="Inter, sans-serif" font-size="13" font-weight="800">SOUL SCAN PT-BR</text>
+            </g>
+            <g transform="translate(40, 734)">
+              <rect width="720" height="310" fill="#09090b" stroke="#09090b" stroke-width="4"/>
+              <rect x="44" y="44" width="460" height="74" rx="16" fill="#ffffff" stroke="#09090b" stroke-width="3"/>
+              <text x="274" y="88" text-anchor="middle" fill="#09090b" font-family="Inter, sans-serif" font-size="16" font-weight="900">${pair[1]}</text>
+              <text x="684" y="274" text-anchor="end" fill="#ffffff" font-family="Inter, sans-serif" font-size="20" font-weight="900" font-style="italic" opacity="0.88">Soul Scan • Cap. ${chNum}</text>
+            </g>
+            <text x="400" y="1088" text-anchor="middle" fill="#71717a" font-family="Inter, sans-serif" font-size="13" font-weight="700">— ${pageNum} —</text>
+          </svg>
+        `);
+      }
+
+      const DEFAULT_DATA = {
+        passHash: DEFAULT_PASS_HASH,
+        series: {
+          title: 'Véu de Cinzas',
+          status: 'EM ANDAMENTO',
+          tags: ['MANGÁ', 'TRADUÇÃO PT-BR'],
+          synopsis: 'Em uma metrópole envolta por cinzas eternas, Ren descobre um relógio parado que lhe permite enxergar as memórias dos que desapareceram. Ao lado de uma arquivista renegada, ele precisa decifrar a verdade por trás do Eclipse Silencioso.',
+          coverUrl: DEFAULT_COVER,
+          discordUrl: '',
+          notice: 'Esta é a primeira obra que tentamos traduzir e editar, então decidimos postá-la em português, já que não encontramos uma tradução por aqui.\n\nEstamos fazendo tudo por conta própria e, por causa da faculdade, não podemos prometer uma frequência fixa de capítulos. Ainda assim, sempre que tivermos tempo e for possível, tentaremos trazer novos capítulos para vocês.\n\nEsperamos que gostem do nosso trabalho! E, caso encontrem algum erro ou tenham alguma sugestão, podem nos avisar. Toda ajuda é bem-vinda.',
+        },
+        chapters: [
+          {
+            number: 1,
+            arc: 'Arco 1',
+            title: 'O Relógio Parado',
+            date: '20/12/2026',
+            pages: [
+              sampleMangaPage(1, 'O Relógio Parado', 1, 3),
+              sampleMangaPage(1, 'O Relógio Parado', 2, 3),
+              sampleMangaPage(1, 'O Relógio Parado', 3, 3),
+            ],
+          },
+          {
+            number: 2,
+            arc: 'Arco 1',
+            title: 'Fragmentos de Fuligem',
+            date: '24/12/2026',
+            pages: [
+              sampleMangaPage(2, 'Fragmentos de Fuligem', 1, 3),
+              sampleMangaPage(2, 'Fragmentos de Fuligem', 2, 3),
+              sampleMangaPage(2, 'Fragmentos de Fuligem', 3, 3),
+            ],
+          },
+        ],
+      };
+
+      const KEYS = {
+        siteData: 'soulscan_site_data_v2',
+        mode: 'soulscan_mode',
+        dir: 'soulscan_dir',
+        lastChapter: 'soulscan_last_chapter',
+        lastPage: 'soulscan_last_page',
+        ghRepo: 'soulscan_gh_repo',
+        ghBranch: 'soulscan_gh_branch',
+        ghPath: 'soulscan_gh_path',
+        ghToken: 'soulscan_gh_token',
+      };
+
+      function loadSiteData() {
+        try {
+          const embeddedRaw = document.getElementById('soulscan-initial-data').textContent.trim();
+          const embedded = embeddedRaw && embeddedRaw !== 'null' ? JSON.parse(embeddedRaw) : null;
+          const localRaw = localStorage.getItem(KEYS.siteData);
+          const local = localRaw ? JSON.parse(localRaw) : null;
+          return local || embedded || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      }
+
+      let siteData = loadSiteData();
+
+      function persistSiteData() {
+        try {
+          localStorage.setItem(KEYS.siteData, JSON.stringify(siteData));
+        } catch (e) {
+          showToast('Aviso: imagens muito grandes para salvar no navegador. Use Exportar HTML.', 'fa-triangle-exclamation');
+        }
+      }
+
+      const state = {
+        searchQuery: '',
+        sortDesc: true,
+        inReader: false,
+        currentChapter: 1,
+        currentPage: 1,
+        readerMode: localStorage.getItem(KEYS.mode) || 'vertical',
+        readingDir: localStorage.getItem(KEYS.dir) || 'rtl',
+        savedChapter: Number(localStorage.getItem(KEYS.lastChapter)) || 0,
+        savedPage: Number(localStorage.getItem(KEYS.lastPage)) || 1,
+        stagedPages: [], // { name, order, dataUrl }
+      };
+
+      // ---------- 2. DOM ----------
+      const el = {
+        heroBgArt: document.getElementById('hero-bg-art'),
+        seriesCover: document.getElementById('series-cover'),
+        heroBadges: document.getElementById('hero-badges'),
+        heroTitle: document.getElementById('hero-title'),
+        heroSynopsis: document.getElementById('hero-synopsis'),
+        statChapters: document.getElementById('stat-chapters'),
+        btnHeroPrimary: document.getElementById('btn-hero-primary'),
+        btnHeroPrimaryLabel: document.getElementById('btn-hero-primary-label'),
+        btnHeroLatest: document.getElementById('btn-hero-latest'),
+        latestStripBtn: document.getElementById('latest-strip-btn'),
+        latestStripDate: document.getElementById('latest-strip-date'),
+        latestStripTitle: document.getElementById('latest-strip-title'),
+        scanNoticeBody: document.getElementById('scan-notice-body'),
+        navDiscordBtn: document.getElementById('nav-discord-btn'),
+        cardDiscordBtn: document.getElementById('card-discord-btn'),
+        brandLink: document.getElementById('brand-link'),
+
+        btnSearchTrigger: document.getElementById('btn-search-trigger'),
+        chapterSearch: document.getElementById('chapter-search'),
+        btnSortChapters: document.getElementById('btn-sort-chapters'),
+        sortIcon: document.getElementById('sort-icon'),
+        sortLabel: document.getElementById('sort-label'),
+        chapterCount: document.getElementById('chapter-count'),
+        chaptersGrid: document.getElementById('chapters-grid'),
+        chaptersEmpty: document.getElementById('chapters-empty'),
+
+        prefsModal: document.getElementById('prefs-modal'),
+        btnOpenPrefs: document.getElementById('btn-open-prefs'),
+        btnAboutPrefs: document.getElementById('btn-about-prefs'),
+        btnClosePrefs: document.getElementById('btn-close-prefs'),
+        btnSavePrefs: document.getElementById('btn-save-prefs'),
+
+        readerView: document.getElementById('reader-view'),
+        readerScrollArea: document.getElementById('reader-scroll-area'),
+        readerBtnClose: document.getElementById('reader-btn-close'),
+        readerTitle: document.getElementById('reader-title'),
+        readerSubtitle: document.getElementById('reader-subtitle'),
+        modeBtnVertical: document.getElementById('mode-btn-vertical'),
+        modeBtnPaged: document.getElementById('mode-btn-paged'),
+        btnToggleDir: document.getElementById('btn-toggle-dir'),
+        dirIcon: document.getElementById('dir-icon'),
+        dirLabel: document.getElementById('dir-label'),
+        readerChapterSelect: document.getElementById('reader-chapter-select'),
+        readerVerticalBox: document.getElementById('reader-vertical-box'),
+        readerPagedBox: document.getElementById('reader-paged-box'),
+        readerPageSlot: document.getElementById('reader-page-slot'),
+        pageCurrent: document.getElementById('page-current'),
+        pageTotal: document.getElementById('page-total'),
+        btnPagePrev: document.getElementById('btn-page-prev'),
+        btnPageNext: document.getElementById('btn-page-next'),
+        zoneLeft: document.getElementById('zone-left'),
+        zoneRight: document.getElementById('zone-right'),
+        btnChPrev: document.getElementById('btn-ch-prev'),
+        btnChNext: document.getElementById('btn-ch-next'),
+        btnChList: document.getElementById('btn-ch-list'),
+
+        // Admin
+        btnAdminTrigger: document.getElementById('btn-admin-trigger'),
+        adminLoginModal: document.getElementById('admin-login-modal'),
+        btnCloseLogin: document.getElementById('btn-close-login'),
+        adminLoginForm: document.getElementById('admin-login-form'),
+        adminPasswordInput: document.getElementById('admin-password-input'),
+        adminLoginError: document.getElementById('admin-login-error'),
+
+        adminPanelModal: document.getElementById('admin-panel-modal'),
+        btnCloseAdmin: document.getElementById('btn-close-admin'),
+        adminTabs: document.querySelectorAll('.admin-tab'),
+        adminPanes: document.querySelectorAll('.admin-pane'),
+
+        adminCoverDrop: document.getElementById('admin-cover-drop'),
+        adminCoverPreview: document.getElementById('admin-cover-preview'),
+        adminCoverFile: document.getElementById('admin-cover-file'),
+        adminCoverUrl: document.getElementById('admin-cover-url'),
+        adminTitle: document.getElementById('admin-title'),
+        adminStatus: document.getElementById('admin-status'),
+        adminTags: document.getElementById('admin-tags'),
+        adminSynopsis: document.getElementById('admin-synopsis'),
+        adminDiscord: document.getElementById('admin-discord'),
+        adminNotice: document.getElementById('admin-notice'),
+        btnAdminSaveObra: document.getElementById('btn-admin-save-obra'),
+
+        newChNumber: document.getElementById('new-ch-number'),
+        newChTitle: document.getElementById('new-ch-title'),
+        newChArc: document.getElementById('new-ch-arc'),
+        chDropzone: document.getElementById('ch-dropzone'),
+        chFileInput: document.getElementById('ch-file-input'),
+        chPreviewWrap: document.getElementById('ch-preview-wrap'),
+        chPreviewCount: document.getElementById('ch-preview-count'),
+        chPreviewGrid: document.getElementById('ch-preview-grid'),
+        btnClearStaged: document.getElementById('btn-clear-staged'),
+        btnPublishChapter: document.getElementById('btn-publish-chapter'),
+
+        adminChTotal: document.getElementById('admin-ch-total'),
+        adminChList: document.getElementById('admin-ch-list'),
+
+        btnExportHtml: document.getElementById('btn-export-html'),
+        btnResetDemo: document.getElementById('btn-reset-demo'),
+        adminNewPass: document.getElementById('admin-new-pass'),
+        btnChangePass: document.getElementById('btn-change-pass'),
+
+        // GitHub API
+        ghRepo: document.getElementById('gh-repo'),
+        ghBranch: document.getElementById('gh-branch'),
+        ghPath: document.getElementById('gh-path'),
+        ghToken: document.getElementById('gh-token'),
+        btnToggleGhToken: document.getElementById('btn-toggle-gh-token'),
+        ghTokenEye: document.getElementById('gh-token-eye'),
+        btnPublishGithub: document.getElementById('btn-publish-github'),
+        ghPublishIcon: document.getElementById('gh-publish-icon'),
+        ghPublishLabel: document.getElementById('gh-publish-label'),
+        btnClearGhToken: document.getElementById('btn-clear-gh-token'),
+        ghStatusBox: document.getElementById('gh-status-box'),
+
+        toastContainer: document.getElementById('toast-container'),
+      };
+
+      // ---------- 3. TOAST ----------
+      function showToast(msg, icon = 'fa-circle-check') {
+        const div = document.createElement('div');
+        div.className = 'px-4 py-2.5 rounded-xl bg-soul-surface border border-soul-accent/50 text-white text-xs font-semibold shadow-2xl flex items-center gap-2 animate-fade-up';
+        div.innerHTML = `<i class="fa-solid ${icon} text-soul-cyan"></i><span>${msg}</span>`;
+        el.toastContainer.appendChild(div);
+        setTimeout(() => {
+          div.style.opacity = '0';
+          div.style.transition = 'opacity 0.25s';
+          setTimeout(() => div.remove(), 250);
+        }, 2800);
+      }
+
+      // ---------- 4. RENDER SITE PÚBLICO ----------
+      function renderSite() {
+        const s = siteData.series;
+        el.seriesCover.src = s.coverUrl || DEFAULT_COVER;
+        el.heroBgArt.style.backgroundImage = `url("${s.coverUrl || DEFAULT_COVER}")`;
+        el.heroTitle.textContent = s.title;
+        el.heroSynopsis.textContent = s.synopsis;
+        el.statChapters.textContent = siteData.chapters.length;
+
+        const tagsHtml = (s.tags || []).map((t) => `
+          <span class="px-2.5 py-1 rounded-lg bg-soul-accent/15 border border-soul-accent/40 text-soul-cyan text-[11px] font-bold tracking-wider uppercase">${t}</span>
+        `).join('');
+        el.heroBadges.innerHTML = `${tagsHtml}<span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold tracking-wider uppercase">${s.status}</span>`;
+
+        const discordUrl = (s.discordUrl || '').trim();
+        [el.navDiscordBtn, el.cardDiscordBtn].forEach((a) => {
+          a.href = discordUrl || '#discord';
+          a.target = discordUrl ? '_blank' : '';
+          a.rel = discordUrl ? 'noopener noreferrer' : '';
+        });
+
+        el.scanNoticeBody.innerHTML = (s.notice || '')
+          .split(/\n\s*\n/)
+          .filter(Boolean)
+          .map((p) => `<p>${p.replace(/\n/g, '<br/>')}</p>`)
+          .join('');
+
+        const sorted = [...siteData.chapters].sort((a, b) => b.number - a.number);
+        const latest = sorted[0];
+        if (latest) {
+          el.latestStripDate.textContent = latest.date || 'Recente';
+          el.latestStripTitle.textContent = `Capítulo ${latest.number} — ${latest.title}`;
+          el.latestStripBtn.disabled = false;
+        } else {
+          el.latestStripDate.textContent = '';
+          el.latestStripTitle.textContent = 'Nenhum capítulo publicado ainda';
+          el.latestStripBtn.disabled = true;
+        }
+
+        syncHeroButton();
+        renderChapters();
+        populateReaderSelect();
+      }
+
+      function syncHeroButton() {
+        const exists = siteData.chapters.some((c) => c.number === state.savedChapter);
+        el.btnHeroPrimaryLabel.textContent = exists ? `Continuar Cap. ${state.savedChapter}` : 'Começar a ler';
+      }
+
+      function renderChapters() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = siteData.chapters.filter((ch) => {
+          return !q || String(ch.number).includes(q) || (ch.title || '').toLowerCase().includes(q);
+        });
+        list.sort((a, b) => (state.sortDesc ? b.number - a.number : a.number - b.number));
+
+        el.chapterCount.textContent = list.length;
+        el.sortLabel.textContent = state.sortDesc ? 'Mais recentes' : 'Mais antigos';
+        el.sortIcon.className = `fa-solid ${state.sortDesc ? 'fa-arrow-down-wide-short' : 'fa-arrow-up-short-wide'} text-soul-cyan`;
+
+        if (list.length === 0) {
+          el.chaptersGrid.innerHTML = '';
+          el.chaptersEmpty.classList.remove('hidden');
+          return;
+        }
+        el.chaptersEmpty.classList.add('hidden');
+
+        el.chaptersGrid.innerHTML = list.map((ch) => {
+          const isSaved = ch.number === state.savedChapter;
+          return `
+            <button data-open-ch="${ch.number}" class="w-full text-left p-4 rounded-2xl bg-soul-bg hover:bg-soul-surfaceHover border ${isSaved ? 'border-soul-accent' : 'border-soul-border hover:border-soul-accent/60'} flex items-center justify-between gap-3 transition-all group cursor-pointer">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-xl ${isSaved ? 'btn-soul-primary text-white soul-glow-sm' : 'bg-soul-surface border border-soul-border text-slate-200 group-hover:text-soul-cyan'} flex items-center justify-center font-black text-sm shrink-0">
+                  ${String(ch.number).padStart(2, '0')}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white truncate">${ch.title}</div>
+                  <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-2">
+                    <span>${ch.arc || 'Arco 1'}</span><span>•</span><span>${(ch.pages || []).length} pág.</span>
+                  </div>
+                </div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-xs text-slate-600 group-hover:text-soul-cyan shrink-0"></i>
+            </button>
+          `;
+        }).join('');
+
+        el.chaptersGrid.querySelectorAll('[data-open-ch]').forEach((btn) => {
+          btn.addEventListener('click', () => openReader(Number(btn.dataset.openCh), 1));
+        });
+      }
+
+      function populateReaderSelect() {
+        const sorted = [...siteData.chapters].sort((a, b) => b.number - a.number);
+        el.readerChapterSelect.innerHTML = sorted
+          .map((ch) => `<option value="${ch.number}">Cap. ${String(ch.number).padStart(2, '0')} — ${ch.title}</option>`)
+          .join('');
+      }
+
+      // ---------- 5. LEITOR ----------
+      function getChapterByNumber(num) {
+        return siteData.chapters.find((c) => c.number === num);
+      }
+
+      function saveProgress(chNum, pageNum) {
+        state.savedChapter = chNum;
+        state.savedPage = pageNum;
+        localStorage.setItem(KEYS.lastChapter, String(chNum));
+        localStorage.setItem(KEYS.lastPage, String(pageNum));
+        syncHeroButton();
+      }
+
+      function openReader(chNum, startPage = 1) {
+        const ch = getChapterByNumber(chNum) || siteData.chapters[0];
+        if (!ch || !ch.pages || ch.pages.length === 0) {
+          showToast('Este capítulo ainda não possui páginas.', 'fa-circle-info');
+          return;
+        }
+        state.inReader = true;
+        state.currentChapter = ch.number;
+        state.currentPage = Math.min(Math.max(1, startPage), ch.pages.length);
+        saveProgress(state.currentChapter, state.currentPage);
+        renderChapters();
+
+        el.readerChapterSelect.value = String(ch.number);
+        const homeView = document.getElementById('home-view');
+        const mainNavbar = document.getElementById('main-navbar');
+        if (homeView) homeView.classList.add('hidden');
+        if (mainNavbar) mainNavbar.classList.add('hidden');
+        el.readerView.classList.remove('hidden');
+        document.body.style.overflow = '';
+        renderReader();
+        window.scrollTo(0, 0);
+      }
+
+      function closeReader() {
+        state.inReader = false;
+        el.readerView.classList.add('hidden');
+        const homeView = document.getElementById('home-view');
+        const mainNavbar = document.getElementById('main-navbar');
+        if (homeView) homeView.classList.remove('hidden');
+        if (mainNavbar) mainNavbar.classList.remove('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function renderReader() {
+        const ch = getChapterByNumber(state.currentChapter);
+        if (!ch) return;
+        const sorted = [...siteData.chapters].sort((a, b) => a.number - b.number);
+        const idx = sorted.findIndex((c) => c.number === ch.number);
+
+        el.readerTitle.textContent = `Cap. ${ch.number} — ${ch.title}`;
+        el.readerSubtitle.textContent = `${siteData.series.title} • ${ch.pages.length} páginas`;
+        el.btnChPrev.disabled = idx <= 0;
+        el.btnChNext.disabled = idx >= sorted.length - 1;
+
+        const isVert = state.readerMode === 'vertical';
+        el.modeBtnVertical.className = `px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${isVert ? 'btn-soul-primary text-white' : 'text-slate-400 hover:text-white'}`;
+        el.modeBtnPaged.className = `px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${!isVert ? 'btn-soul-primary text-white' : 'text-slate-400 hover:text-white'}`;
+
+        if (isVert) {
+          el.btnToggleDir.classList.add('hidden');
+          el.btnToggleDir.classList.remove('inline-flex');
+          el.readerVerticalBox.classList.remove('hidden');
+          el.readerPagedBox.classList.add('hidden');
+          el.readerPagedBox.classList.remove('flex');
+          el.readerVerticalBox.innerHTML = ch.pages
+            .map((src, i) => `<img src="${src}" alt="Página ${i + 1}" class="w-full h-auto block bg-white" loading="lazy" />`)
+            .join('');
+        } else {
+          el.btnToggleDir.classList.remove('hidden');
+          el.btnToggleDir.classList.add('inline-flex');
+          el.readerVerticalBox.classList.add('hidden');
+          el.readerPagedBox.classList.remove('hidden');
+          el.readerPagedBox.classList.add('flex');
+          const isRtl = state.readingDir === 'rtl';
+          el.dirIcon.className = `fa-solid ${isRtl ? 'fa-arrow-left' : 'fa-arrow-right'} text-soul-cyan`;
+          el.dirLabel.textContent = isRtl ? 'Dir → Esq' : 'Esq → Dir';
+          renderSinglePage(ch);
+        }
+      }
+
+      function renderSinglePage(ch) {
+        if (!ch) ch = getChapterByNumber(state.currentChapter);
+        el.readerPageSlot.innerHTML = `<img src="${ch.pages[state.currentPage - 1]}" alt="Página ${state.currentPage}" class="w-full h-auto block bg-white" />`;
+        el.pageCurrent.textContent = state.currentPage;
+        el.pageTotal.textContent = ch.pages.length;
+        el.btnPagePrev.disabled = state.currentPage <= 1;
+        el.btnPageNext.disabled = state.currentPage >= ch.pages.length;
+      }
+
+      function stepPage(delta) {
+        const ch = getChapterByNumber(state.currentChapter);
+        if (!ch) return;
+        const next = state.currentPage + delta;
+        if (next >= 1 && next <= ch.pages.length) {
+          state.currentPage = next;
+          saveProgress(ch.number, next);
+          renderSinglePage(ch);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function setMode(mode) {
+        state.readerMode = mode;
+        localStorage.setItem(KEYS.mode, mode);
+        syncPrefsUI();
+        if (state.inReader) renderReader();
+        showToast(`Modo: ${mode === 'vertical' ? 'Rolagem Vertical' : 'Página por Página'}`);
+      }
+
+      function setDir(dir) {
+        state.readingDir = dir;
+        localStorage.setItem(KEYS.dir, dir);
+        syncPrefsUI();
+        if (state.inReader && state.readerMode === 'paged') renderReader();
+      }
+
+      function syncPrefsUI() {
+        document.querySelectorAll('.pref-mode-btn').forEach((btn) => {
+          const active = btn.dataset.prefMode === state.readerMode;
+          btn.className = `pref-mode-btn p-4 rounded-xl border text-left transition-all cursor-pointer ${active ? 'bg-soul-accent/15 border-soul-accent text-white' : 'bg-soul-bg border-soul-border text-slate-400 hover:text-white'}`;
+        });
+        document.querySelectorAll('.pref-dir-btn').forEach((btn) => {
+          const active = btn.dataset.prefDir === state.readingDir;
+          btn.className = `pref-dir-btn p-3 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-all cursor-pointer ${active ? 'bg-soul-accent/15 border-soul-accent text-white' : 'bg-soul-bg border-soul-border text-slate-400 hover:text-white'}`;
+        });
+      }
+
+      // ---------- 6. ADMIN PANEL ----------
+      function openAdminLogin() {
+        el.adminLoginError.classList.add('hidden');
+        el.adminPasswordInput.value = '';
+        el.adminLoginModal.classList.remove('hidden');
+        el.adminLoginModal.classList.add('flex');
+        setTimeout(() => el.adminPasswordInput.focus(), 100);
+      }
+
+      function closeAdminLogin() {
+        el.adminLoginModal.classList.add('hidden');
+        el.adminLoginModal.classList.remove('flex');
+      }
+
+      function openAdminPanel() {
+        populateAdminObra();
+        renderAdminChapters();
+        loadGhConfig();
+        switchAdminTab('obra');
+        el.adminPanelModal.classList.remove('hidden');
+        el.adminPanelModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeAdminPanel() {
+        el.adminPanelModal.classList.add('hidden');
+        el.adminPanelModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+      // Gera o HTML completo limpo (sem token do GitHub) com os dados atuais embutidos
+      function buildExportedHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        const dataScript = clone.querySelector('#soulscan-initial-data');
+        if (dataScript) {
+          dataScript.textContent = JSON.stringify(siteData).replace(/</g, '\\u003c');
+        }
+        // Garante que nenhum token ou status temporário vaze no HTML exportado
+        const tokenInput = clone.querySelector('#gh-token');
+        if (tokenInput) tokenInput.value = '';
+        const statusBox = clone.querySelector('#gh-status-box');
+        if (statusBox) {
+          statusBox.classList.add('hidden');
+          statusBox.textContent = '';
+        }
+        // Garante que modais e leitor estejam fechados no arquivo exportado
+        ['#prefs-modal', '#admin-login-modal', '#admin-panel-modal', '#reader-view'].forEach((sel) => {
+          const node = clone.querySelector(sel);
+          if (node) {
+            node.classList.add('hidden');
+            node.classList.remove('flex');
+          }
+        });
+        return '<!DOCTYPE html>\n' + clone.outerHTML;
+      }
+
+      // Exporta o HTML completo para download local
+      function exportUpdatedHtml() {
+        const fullHtml = buildExportedHtml();
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('index.html atualizado baixado com sucesso!');
+      }
+
+      // ---------- 6B. PUBLICAÇÃO DIRETA NA API DO GITHUB ----------
+      function loadGhConfig() {
+        el.ghRepo.value = localStorage.getItem(KEYS.ghRepo) || 'soulscanx/soul-scan';
+        el.ghBranch.value = localStorage.getItem(KEYS.ghBranch) || 'main';
+        el.ghPath.value = localStorage.getItem(KEYS.ghPath) || 'index.html';
+        el.ghToken.value = localStorage.getItem(KEYS.ghToken) || '';
+      }
+
+      function saveGhConfig() {
+        localStorage.setItem(KEYS.ghRepo, el.ghRepo.value.trim());
+        localStorage.setItem(KEYS.ghBranch, el.ghBranch.value.trim());
+        localStorage.setItem(KEYS.ghPath, el.ghPath.value.trim());
+        localStorage.setItem(KEYS.ghToken, el.ghToken.value.trim());
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(binary);
+      }
+
+      function setGhStatus(type, htmlMsg) {
+        el.ghStatusBox.classList.remove('hidden', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-sky-500/10', 'border-sky-500/30', 'text-sky-200');
+        if (type === 'error') {
+          el.ghStatusBox.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
+        } else if (type === 'success') {
+          el.ghStatusBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+        } else {
+          el.ghStatusBox.classList.add('bg-sky-500/10', 'border-sky-500/30', 'text-sky-200');
+        }
+        el.ghStatusBox.innerHTML = htmlMsg;
+      }
+
+      async function uploadFileToGitHub(repo, branch, filePath, base64Content, headers, message) {
+        const apiUrl = `https://api.github.com/repos/${repo}/contents/${filePath}`;
+        let currentSha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+        if (getRes.ok) {
+          const getData = await getRes.json();
+          currentSha = getData.sha;
+        } else if (getRes.status === 401) {
+          throw new Error('Token inválido ou expirado. Gere um novo token em Developer settings → Tokens (classic).');
+        } else if (getRes.status === 403) {
+          throw new Error('Permissão negada. Confira se o token foi criado com a caixinha <strong>repo</strong> marcada.');
+        } else if (getRes.status !== 404) {
+          const errJson = await getRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `Erro ao ler ${filePath} (HTTP ${getRes.status}).`);
+        }
+
+        const body = { message, content: base64Content, branch };
+        if (currentSha) body.sha = currentSha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        if (!putRes.ok) {
+          const errJson = await putRes.json().catch(() => ({}));
+          throw new Error(errJson.message || `Falha ao enviar ${filePath} (HTTP ${putRes.status}).`);
+        }
+      }
+
+      async function publishToGitHub() {
+        const repo = el.ghRepo.value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '');
+        const branch = el.ghBranch.value.trim() || 'main';
+        const path = el.ghPath.value.trim().replace(/^\/+/, '') || 'index.html';
+        const token = el.ghToken.value.trim();
+
+        if (!repo || !repo.includes('/')) {
+          setGhStatus('error', '<i class="fa-solid fa-circle-exclamation mr-1.5"></i> Informe o repositório no formato <strong>usuario/repositorio</strong> (ex.: <code>soulscanx/soul-scan</code>).');
+          return;
+        }
+        if (!token) {
+          setGhStatus('error', '<i class="fa-solid fa-key mr-1.5"></i> Cole o seu <strong>GitHub Personal Access Token</strong> (<code>ghp_...</code>) antes de publicar.');
+          el.ghToken.focus();
+          return;
+        }
+
+        saveGhConfig();
+        el.btnPublishGithub.disabled = true;
+        el.ghPublishIcon.className = 'fa-solid fa-spinner fa-spin';
+        el.ghPublishLabel.textContent = 'Publicando...';
+        setGhStatus('loading', '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Conectando ao GitHub e separando as imagens para evitar arquivo gigante...');
+
+        const headers = {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${token}`,
+        };
+
+        try {
+          // 1. Extrai capa em Base64 (se for upload local) para um arquivo separado
+          if (siteData.series.coverUrl && siteData.series.coverUrl.startsWith('data:image/') && !siteData.series.coverUrl.startsWith('data:image/svg+xml')) {
+            const mimeMatch = siteData.series.coverUrl.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.*)$/);
+            if (mimeMatch) {
+              const ext = mimeMatch[1] === 'jpeg' ? 'jpg' : mimeMatch[1];
+              const base64Data = mimeMatch[2];
+              const coverPath = `imagens/capa.${ext}`;
+              setGhStatus('loading', `<i class="fa-solid fa-image mr-1.5"></i> Enviando capa (<code>${coverPath}</code>)...`);
+              await uploadFileToGitHub(repo, branch, coverPath, base64Data, headers, 'Atualizar capa via Painel Admin Soul Scan');
+              siteData.series.coverUrl = `./${coverPath}?v=${Date.now()}`;
+            }
+          }
+
+          // 2. Extrai páginas em Base64 de cada capítulo para arquivos separados em imagens/cap-X/
+          for (const ch of siteData.chapters) {
+            if (!ch.pages || !ch.pages.length) continue;
+            for (let i = 0; i < ch.pages.length; i++) {
+              const p = ch.pages[i];
+              if (typeof p === 'string' && p.startsWith('data:image/') && !p.startsWith('data:image/svg+xml')) {
+                const mimeMatch = p.match(/^data:image\/([a-zA-Z0-9+]+);base64,(.*)$/);
+                if (mimeMatch) {
+                  const ext = mimeMatch[1] === 'jpeg' ? 'jpg' : mimeMatch[1];
+                  const base64Data = mimeMatch[2];
+                  const pagePath = `imagens/cap-${ch.number}/${String(i).padStart(3, '0')}.${ext}`;
+                  setGhStatus('loading', `<i class="fa-solid fa-images mr-1.5"></i> Enviando Cap. ${ch.number} — página ${i + 1}/${ch.pages.length}...`);
+                  await uploadFileToGitHub(repo, branch, pagePath, base64Data, headers, `Adicionar página ${i} do Cap. ${ch.number}`);
+                  ch.pages[i] = `./${pagePath}`;
+                }
+              }
+            }
+          }
+
+          // Salva localmente as URLs leves já convertidas
+          persistSiteData();
+
+          // 3. Monta o HTML leve e limpo (sem token e sem imagens gigantes em Base64) e envia
+          setGhStatus('loading', `<i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Enviando o <code>${path}</code> leve e atualizado para o GitHub...`);
+          const updatedHtml = buildExportedHtml();
+          const contentBase64 = utf8ToBase64(updatedHtml);
+          await uploadFileToGitHub(repo, branch, path, contentBase64, headers, 'Atualização via Painel Admin Soul Scan');
+
+          setGhStatus(
+            'success',
+            '<i class="fa-solid fa-circle-check mr-1.5"></i> <strong>Publicado com sucesso!</strong> As imagens foram salvas na pasta <code>imagens/</code> e o <code>index.html</code> ficou leve. O GitHub Pages atualizará o site em cerca de <strong>1 minuto</strong>.'
+          );
+          showToast('Site e imagens publicados no GitHub!');
+        } catch (err) {
+          setGhStatus('error', `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> <strong>Erro ao publicar:</strong> ${err.message}`);
+        } finally {
+          el.btnPublishGithub.disabled = false;
+          el.ghPublishIcon.className = 'fa-solid fa-rocket';
+          el.ghPublishLabel.textContent = 'Publicar direto no GitHub';
+        }
+      }
+
+      function switchAdminTab(tabName) {
+        el.adminTabs.forEach((btn) => {
+          const active = btn.dataset.adminTab === tabName;
+          btn.className = `admin-tab px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer ${active ? 'border-soul-cyan text-white' : 'border-transparent text-slate-400 hover:text-white'}`;
+        });
+        el.adminPanes.forEach((pane) => {
+          pane.classList.toggle('hidden', pane.id !== `admin-tab-${tabName}`);
+        });
+      }
+
+      function populateAdminObra() {
+        const s = siteData.series;
+        el.adminCoverPreview.src = s.coverUrl || DEFAULT_COVER;
+        el.adminCoverUrl.value = (s.coverUrl || '').startsWith('http') ? s.coverUrl : '';
+        el.adminTitle.value = s.title || '';
+        el.adminStatus.value = s.status || 'EM ANDAMENTO';
+        el.adminTags.value = (s.tags || []).join(', ');
+        el.adminSynopsis.value = s.synopsis || '';
+        el.adminDiscord.value = s.discordUrl || '';
+        el.adminNotice.value = s.notice || '';
+
+        const maxNum = siteData.chapters.reduce((m, c) => Math.max(m, c.number), 0);
+        el.newChNumber.value = maxNum + 1;
+      }
+
+      // Natural numeric extraction from filename (0, 1, 2, 00, 01, 02, 001 -> sorted strictly)
+      function extractNumericOrder(filename) {
+        const base = filename.replace(/\.[^/.]+$/, '');
+        const match = base.match(/(\d+(?:\.\d+)?)/);
+        return match ? parseFloat(match[1]) : Number.MAX_SAFE_INTEGER;
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleChapterFiles(fileList) {
+        const images = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+        if (images.length === 0) {
+          showToast('Selecione apenas arquivos de imagem.', 'fa-circle-info');
+          return;
+        }
+        images.sort((a, b) => {
+          const na = extractNumericOrder(a.name);
+          const nb = extractNumericOrder(b.name);
+          if (na !== nb) return na - nb;
+          return a.name.localeCompare(b.name, undefined, { numeric: true });
+        });
+
+        const results = [];
+        for (const f of images) {
+          const dataUrl = await readFileAsDataUrl(f);
+          results.push({ name: f.name, order: extractNumericOrder(f.name), dataUrl });
+        }
+        state.stagedPages = results;
+        renderStagedPages();
+        showToast(`${results.length} páginas carregadas e ordenadas!`);
+      }
+
+      function renderStagedPages() {
+        const list = state.stagedPages;
+        if (list.length === 0) {
+          el.chPreviewWrap.classList.add('hidden');
+          el.btnPublishChapter.disabled = true;
+          return;
+        }
+        el.chPreviewWrap.classList.remove('hidden');
+        el.chPreviewCount.textContent = list.length;
+        el.btnPublishChapter.disabled = false;
+
+        el.chPreviewGrid.innerHTML = list.map((p, idx) => `
+          <div class="relative rounded-xl overflow-hidden bg-soul-bg border border-soul-border group">
+            <img src="${p.dataUrl}" alt="${p.name}" class="w-full aspect-[2/3] object-cover" />
+            <div class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-black/80 text-soul-cyan text-[10px] font-black">#${idx}</div>
+            <div class="p-1.5 text-[10px] text-slate-300 truncate bg-soul-bg/95">${p.name}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderAdminChapters() {
+        const sorted = [...siteData.chapters].sort((a, b) => b.number - a.number);
+        el.adminChTotal.textContent = `${sorted.length} capítulo(s)`;
+
+        if (sorted.length === 0) {
+          el.adminChList.innerHTML = `<div class="p-6 text-center text-sm text-slate-500 bg-soul-bg rounded-xl border border-soul-border">Nenhum capítulo cadastrado.</div>`;
+          return;
+        }
+
+        el.adminChList.innerHTML = sorted.map((ch) => `
+          <div class="p-3.5 rounded-xl bg-soul-bg border border-soul-border flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-white truncate">Cap. ${ch.number} — ${ch.title}</div>
+              <div class="text-xs text-slate-500">${ch.arc || 'Arco 1'} • ${(ch.pages || []).length} página(s) • ${ch.date || ''}</div>
+            </div>
+            <button data-del-ch="${ch.number}" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 text-xs font-semibold cursor-pointer shrink-0">
+              <i class="fa-solid fa-trash-can mr-1"></i> Excluir
+            </button>
+          </div>
+        `).join('');
+
+        el.adminChList.querySelectorAll('[data-del-ch]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const num = Number(btn.dataset.delCh);
+            siteData.chapters = siteData.chapters.filter((c) => c.number !== num);
+            persistSiteData();
+            renderSite();
+            renderAdminChapters();
+            showToast(`Capítulo ${num} removido.`);
+          });
+        });
+      }
+
+      // ---------- 7. EVENTOS ----------
+      el.brandLink.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      [el.navDiscordBtn, el.cardDiscordBtn].forEach((a) => {
+        a.addEventListener('click', (e) => {
+          if (a.getAttribute('href') === '#discord') {
+            e.preventDefault();
+            showToast('Configure o novo link do Discord no Painel Admin', 'fa-circle-info');
+          }
+        });
+      });
+
+      el.btnHeroPrimary.addEventListener('click', () => {
+        if (siteData.chapters.some((c) => c.number === state.savedChapter)) {
+          openReader(state.savedChapter, state.savedPage);
+        } else if (siteData.chapters.length > 0) {
+          const first = [...siteData.chapters].sort((a, b) => a.number - b.number)[0];
+          openReader(first.number, 1);
+        }
+      });
+
+      const openLatest = () => {
+        if (siteData.chapters.length === 0) return;
+        const last = [...siteData.chapters].sort((a, b) => b.number - a.number)[0];
+        openReader(last.number, 1);
+      };
+      el.btnHeroLatest.addEventListener('click', openLatest);
+      el.latestStripBtn.addEventListener('click', openLatest);
+
+      el.btnSearchTrigger.addEventListener('click', () => {
+        document.getElementById('capitulos').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => el.chapterSearch.focus(), 350);
+      });
+      el.chapterSearch.addEventListener('input', (e) => { state.searchQuery = e.target.value; renderChapters(); });
+      el.btnSortChapters.addEventListener('click', () => { state.sortDesc = !state.sortDesc; renderChapters(); });
+
+      // Prefs
+      const openPrefs = () => { syncPrefsUI(); el.prefsModal.classList.remove('hidden'); el.prefsModal.classList.add('flex'); };
+      const closePrefs = () => { el.prefsModal.classList.add('hidden'); el.prefsModal.classList.remove('flex'); };
+      el.btnOpenPrefs.addEventListener('click', openPrefs);
+      el.btnAboutPrefs.addEventListener('click', openPrefs);
+      el.btnClosePrefs.addEventListener('click', closePrefs);
+      el.btnSavePrefs.addEventListener('click', closePrefs);
+      document.querySelectorAll('.pref-mode-btn').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.prefMode)));
+      document.querySelectorAll('.pref-dir-btn').forEach((b) => b.addEventListener('click', () => setDir(b.dataset.prefDir)));
+
+      // Reader
+      el.readerBtnClose.addEventListener('click', closeReader);
+      el.btnChList.addEventListener('click', () => { closeReader(); setTimeout(() => document.getElementById('capitulos').scrollIntoView({ behavior: 'smooth' }), 100); });
+      el.modeBtnVertical.addEventListener('click', () => setMode('vertical'));
+      el.modeBtnPaged.addEventListener('click', () => setMode('paged'));
+      el.btnToggleDir.addEventListener('click', () => setDir(state.readingDir === 'rtl' ? 'ltr' : 'rtl'));
+      el.readerChapterSelect.addEventListener('change', (e) => openReader(Number(e.target.value), 1));
+      el.btnPagePrev.addEventListener('click', () => stepPage(-1));
+      el.btnPageNext.addEventListener('click', () => stepPage(1));
+      el.zoneLeft.addEventListener('click', () => stepPage(state.readingDir === 'rtl' ? 1 : -1));
+      el.zoneRight.addEventListener('click', () => stepPage(state.readingDir === 'rtl' ? -1 : 1));
+      el.btnChPrev.addEventListener('click', () => {
+        const sorted = [...siteData.chapters].sort((a, b) => a.number - b.number);
+        const idx = sorted.findIndex((c) => c.number === state.currentChapter);
+        if (idx > 0) openReader(sorted[idx - 1].number, 1);
+      });
+      el.btnChNext.addEventListener('click', () => {
+        const sorted = [...siteData.chapters].sort((a, b) => a.number - b.number);
+        const idx = sorted.findIndex((c) => c.number === state.currentChapter);
+        if (idx >= 0 && idx < sorted.length - 1) openReader(sorted[idx + 1].number, 1);
+      });
+
+      // Admin Login & Shortcut
+      el.btnAdminTrigger.addEventListener('click', openAdminLogin);
+      el.btnCloseLogin.addEventListener('click', closeAdminLogin);
+      el.btnCloseAdmin.addEventListener('click', closeAdminPanel);
+
+      el.adminLoginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const enteredHash = await sha256Hex(el.adminPasswordInput.value);
+        if (enteredHash === siteData.passHash || el.adminPasswordInput.value === 'soulscan2026' && siteData.passHash === DEFAULT_PASS_HASH) {
+          closeAdminLogin();
+          openAdminPanel();
+        } else {
+          el.adminLoginError.textContent = 'Senha incorreta.';
+          el.adminLoginError.classList.remove('hidden');
+        }
+      });
+
+      el.adminTabs.forEach((b) => b.addEventListener('click', () => switchAdminTab(b.dataset.adminTab)));
+
+      // Admin Cover Upload
+      el.adminCoverDrop.addEventListener('click', () => el.adminCoverFile.click());
+      el.adminCoverFile.addEventListener('change', async (e) => {
+        if (e.target.files[0]) {
+          const url = await readFileAsDataUrl(e.target.files[0]);
+          el.adminCoverPreview.src = url;
+          siteData.series.coverUrl = url;
+          el.adminCoverUrl.value = '';
+        }
+      });
+      el.adminCoverDrop.addEventListener('dragover', (e) => { e.preventDefault(); el.adminCoverDrop.classList.add('drop-active'); });
+      el.adminCoverDrop.addEventListener('dragleave', () => el.adminCoverDrop.classList.remove('drop-active'));
+      el.adminCoverDrop.addEventListener('drop', async (e) => {
+        e.preventDefault();
+        el.adminCoverDrop.classList.remove('drop-active');
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const url = await readFileAsDataUrl(file);
+          el.adminCoverPreview.src = url;
+          siteData.series.coverUrl = url;
+          el.adminCoverUrl.value = '';
+        }
+      });
+
+      el.btnAdminSaveObra.addEventListener('click', () => {
+        const manualUrl = el.adminCoverUrl.value.trim();
+        if (manualUrl) siteData.series.coverUrl = manualUrl;
+        siteData.series.title = el.adminTitle.value.trim() || 'Véu de Cinzas';
+        siteData.series.status = el.adminStatus.value;
+        siteData.series.tags = el.adminTags.value.split(',').map((t) => t.trim()).filter(Boolean);
+        siteData.series.synopsis = el.adminSynopsis.value.trim();
+        siteData.series.discordUrl = el.adminDiscord.value.trim();
+        siteData.series.notice = el.adminNotice.value.trim();
+        persistSiteData();
+        renderSite();
+        showToast('Dados da obra atualizados!');
+      });
+
+      // Admin Chapter Drag & Drop
+      el.chDropzone.addEventListener('click', () => el.chFileInput.click());
+      el.chFileInput.addEventListener('change', (e) => handleChapterFiles(e.target.files));
+      el.chDropzone.addEventListener('dragover', (e) => { e.preventDefault(); el.chDropzone.classList.add('drop-active'); });
+      el.chDropzone.addEventListener('dragleave', () => el.chDropzone.classList.remove('drop-active'));
+      el.chDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.chDropzone.classList.remove('drop-active');
+        handleChapterFiles(e.dataTransfer.files);
+      });
+      el.btnClearStaged.addEventListener('click', () => { state.stagedPages = []; el.chFileInput.value = ''; renderStagedPages(); });
+
+      el.btnPublishChapter.addEventListener('click', () => {
+        const num = Number(el.newChNumber.value);
+        const title = el.newChTitle.value.trim() || `Capítulo ${num}`;
+        const arc = el.newChArc.value.trim() || 'Arco 1';
+        if (state.stagedPages.length === 0) return;
+
+        const today = new Date();
+        const dateStr = today.toLocaleDateString('pt-BR');
+        const newCh = {
+          number: num,
+          arc,
+          title,
+          date: dateStr,
+          pages: state.stagedPages.map((p) => p.dataUrl),
+        };
+
+        siteData.chapters = siteData.chapters.filter((c) => c.number !== num);
+        siteData.chapters.push(newCh);
+        persistSiteData();
+        renderSite();
+        renderAdminChapters();
+
+        state.stagedPages = [];
+        el.chFileInput.value = '';
+        el.newChTitle.value = '';
+        el.newChNumber.value = num + 1;
+        renderStagedPages();
+        showToast(`Capítulo ${num} publicado com sucesso!`);
+      });
+
+      // Export & Password
+      el.btnExportHtml.addEventListener('click', exportUpdatedHtml);
+      el.btnPublishGithub.addEventListener('click', publishToGitHub);
+      el.btnToggleGhToken.addEventListener('click', () => {
+        const isPwd = el.ghToken.type === 'password';
+        el.ghToken.type = isPwd ? 'text' : 'password';
+        el.ghTokenEye.className = `fa-solid ${isPwd ? 'fa-eye-slash' : 'fa-eye'} text-xs`;
+      });
+      el.btnClearGhToken.addEventListener('click', () => {
+        localStorage.removeItem(KEYS.ghToken);
+        el.ghToken.value = '';
+        el.ghStatusBox.classList.add('hidden');
+        showToast('Token removido deste navegador.');
+      });
+      [el.ghRepo, el.ghBranch, el.ghPath, el.ghToken].forEach((input) => {
+        input.addEventListener('change', saveGhConfig);
+      });
+      el.btnResetDemo.addEventListener('click', () => {
+        localStorage.removeItem(KEYS.siteData);
+        siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        renderSite();
+        populateAdminObra();
+        renderAdminChapters();
+        showToast('Dados padrão restaurados.');
+      });
+
+      el.btnChangePass.addEventListener('click', async () => {
+        const np = el.adminNewPass.value.trim();
+        if (np.length < 4) {
+          showToast('A senha precisa ter pelo menos 4 caracteres.', 'fa-circle-info');
+          return;
+        }
+        siteData.passHash = await sha256Hex(np);
+        persistSiteData();
+        el.adminNewPass.value = '';
+        showToast('Senha atualizada! Lembre-se de exportar o HTML.');
+      });
+
+      // Global Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          openAdminLogin();
+          return;
+        }
+        if (!state.inReader) return;
+        if (e.key === 'Escape') closeReader();
+        if (state.readerMode !== 'paged') return;
+        if (e.key === 'ArrowLeft') stepPage(state.readingDir === 'rtl' ? 1 : -1);
+        if (e.key === 'ArrowRight') stepPage(state.readingDir === 'rtl' ? -1 : 1);
+      });
+
+      // Init
+      renderSite();
+      syncPrefsUI();
+    })();
+  </script>
+</body>
+</html>
